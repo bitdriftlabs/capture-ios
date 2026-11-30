@@ -22,7 +22,7 @@ jobs:
             echo "Detected changes..."
             version="$(tr -d '\r\n' < .version)"
             echo "version=$version" >> "$GITHUB_OUTPUT"
-            echo "version_changed=true" >> $GITHUB_OUTPUT
+            echo "version_changed=true" >> "$GITHUB_OUTPUT"
           fi
   # This effectively releases a new Swift Package Manager version
   create-github-release:
@@ -33,8 +33,4 @@ jobs:
       contents: write
     needs: version-change
     if: needs.version-change.outputs.version_changed == 'true'
-    secrets: inherit
-  release-cocoapods:
-    uses: ./.github/workflows/release_cocoapods.yaml
-    needs: create-github-release
     secrets: inherit

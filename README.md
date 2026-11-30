@@ -19,6 +19,9 @@ Logger.start(
 
 ### CocoaPods
 
+> [!IMPORTANT]
+> Capture SDK **0.52.0** is the last version supported through CocoaPods. Use [Swift Package Manager](#swift-package-manager) for newer SDK versions. For more information, see the [CocoaPods Trunk read-only announcement](https://blog.cocoapods.org/CocoaPods-Specs-Repo/).
+
 ```Ruby
 target 'MyApp' do
   pod 'BitdriftCapture'
@@ -43,5 +46,3 @@ Open `Package.swift` file using Xcode to start developing.
 Run `make test` to run project tests.
 
 Run `make format` to run various formatting tools and linter checks.
-
-Run `make verify` to verify CocoaPods specs.
