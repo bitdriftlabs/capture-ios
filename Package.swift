@@ -28,8 +28,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "Capture",
-            url: "https://dl.bitdrift.io/sdk/ios/capture-0.53.0/Capture-swift-6.4.zip",
-            checksum: "13acaba49fdc7da783407add6bbce913bd16686a732741febbb06ca033af4442"
+            url: "https://dl.bitdrift.io/sdk/ios/capture-0.53.1/Capture-swift-6.4.zip",
+            checksum: "6761ca8f9adfd723806f64d4ed245f9fbefd3348fdd1d6d2608604c6ba5e31d9"
         ),
         .target(
             name: "CaptureCocoaLumberjack",
