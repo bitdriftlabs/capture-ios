@@ -35,15 +35,16 @@ final class CaptureSwiftyBeaverLogger: BaseDestination {
         line: Int,
         context: Any? = nil
     ) -> String? {
-        let fields = context.flatMap { context in
+        var fields = [
+            "source": "SwiftBeaver",
+            "thread": thread,
+        ]
+
+        if let context {
             // swiftlint:disable line_length
             // Following formatting logic from
             // https://github.com/SwiftyBeaver/SwiftyBeaver/blob/d60a21a3878c487db07ec1e2df697fa24839918b/Sources/BaseDestination.swift#L239-L240
-            return [
-                "context": String(describing: context).trimmingCharacters(in: .whitespacesAndNewlines),
-                "source": "SwiftBeaver",
-                "thread": thread,
-            ]
+            fields["context"] = String(describing: context).trimmingCharacters(in: .whitespacesAndNewlines)
         }
 
         self.logger.log(
