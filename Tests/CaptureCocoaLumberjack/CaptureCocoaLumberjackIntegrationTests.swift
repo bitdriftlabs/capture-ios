@@ -28,5 +28,12 @@ final class CaptureCocoaLumberjackIntegrationTests: XCTestCase {
             "Warn",
             "Error",
         ])
+        XCTAssertEqual(logger.logs.map(\.level), [
+            .trace,
+            .debug,
+            .info,
+            .warning,
+            .error,
+        ])
     }
 }
