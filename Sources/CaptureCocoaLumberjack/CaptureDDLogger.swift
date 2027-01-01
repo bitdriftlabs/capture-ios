@@ -32,12 +32,10 @@ final class CaptureDDLogger: NSObject, DDLogger {
     }
 
     func log(message logMessage: DDLogMessage) {
-        guard let level = LogLevel(logMessage.level) else {
-            return
-        }
-
         self.logger.log(
-            level: level,
+            // `flag` is the severity of the message. `level` is the threshold the message was checked
+            // against, `.all` by default.
+            level: LogLevel(logMessage.flag),
             message: logMessage.message,
             file: logMessage.file,
             line: Int(logMessage.line),
@@ -68,6 +66,26 @@ extension LogLevel {
         case .debug:
             self = .debug
         case .verbose, .all:
+            self = .trace
+        default:
+            self = .debug
+        }
+    }
+
+    /// Initializes a new instance of Capture log level using provided Cocoa Lumberjack log flag.
+    ///
+    /// - parameter logFlag: Cocoa Lumberjack log flag.
+    init(_ logFlag: DDLogFlag) {
+        switch logFlag {
+        case .error:
+            self = .error
+        case .warning:
+            self = .warning
+        case .info:
+            self = .info
+        case .debug:
+            self = .debug
+        case .verbose:
             self = .trace
         default:
             self = .debug
